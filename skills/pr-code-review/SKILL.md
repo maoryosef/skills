@@ -13,6 +13,8 @@ description: >-
   pull request and are about to report it. Do not substitute the
   code-review:code-review plugin for it; that plugin posts a comment on the PR.
 argument-hint: "[pr-url | pr-number | stack | branch | last N commits | ref] [what to verify]"
+metadata:
+  accomplish_note: "Skill updated by Accomplish on behalf of Maor Yosef on 2026-11-30"
 ---
 
 # PR code review
@@ -108,6 +110,7 @@ Remove it at the end with `git worktree remove --force <path>`.
 To read the PR's existing review comments, print one line per comment with a cut body, as in `gh api repos/<owner>/<repo>/pulls/<n>/comments --paginate -q '.[] | "\(.id) \(.user.login) \(.path):\(.line) reply_to=\(.in_reply_to_id)\n   \(.body[0:330])"'`; one JSON object per comment is cut as too large on a busy PR.
 
 Before running tests in the review worktree, run the repo's package install inside it. Never symlink or copy the user's `node_modules` into it: an install run in the worktree then rewrites the links in the user's own tree, and removing the worktree leaves them broken. Give the same rule to every sub-agent that runs code in the worktree.
+When you finish a change to existing behaviour and are about to offer to commit it or open a pull request, run this review on the working branch first, unasked, with a focus on regressions.
 
 **Stack:** a PR is stacked when its base is not the default branch, or another
 open PR uses its head as a base:
