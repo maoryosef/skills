@@ -61,8 +61,9 @@ on. Prefer shallow chains. A task that only needs the schema can start as soon
 as the schema task merges, even if the rest of its wave is still running; say
 so in the table instead of holding it back.
 
-When tasks stack as PRs, each worker branches from the branch it depends on
-and rebases when that base moves. Name the branches consistently, for example
+When tasks stack, each worker branches from the branch it depends on and opens
+no pull request: follow `running-a-stack-of-branches` for the restack, the
+ready check, when the pull requests open, and a red check on one of them. Name the branches consistently, for example
 `<ticket>-pr<n>-<short-name>` or `<feature>/<task>`. Reuse the convention the
 user gave in this or a previous session.
 
@@ -125,7 +126,7 @@ Here is the split. <N> workers in <M> waves, <one-sentence model rule>.
 - Branch per worker off <base>, named <pattern>, workspaces via superset.
 - File ownership per wave in one line each, proving no overlap.
 - What the coordinator does at merge time and which checks it runs itself.
-- Which review each PR gets before it is reported ready, in stack order: `/maor:review-loop` on each finished worker branch and `/pr-code-review` on a PR you write yourself, and what each review checks.
+- Which review each branch gets before any pull request opens, in stack order: `/maor:review-loop` on each finished worker branch and `/pr-code-review` on a branch you write yourself, and what each review checks.
 - Deploys: none between waves, or the exact list and order.
 - Rules that go into every prompt (the two or three invariants of this milestone).
 
@@ -251,15 +252,15 @@ dependencies are already merged.
   progress page. Nobody else marks items done.
   Before you report any PR ready or suggest a merge order, a PR you or a worker wrote included, run the review the split named for it and say in the report which review ran and its verdict.
 - **Merge in dependency order.** Merge or approve a task only after its own
-  dependencies are merged. Do the coordinator wiring at merge time. Rebase
-  dependent branches when a base moves and ask the worker to confirm no
-  conflict markers remain.
+  dependencies are merged. Do the coordinator wiring at merge time. Restack
+  dependent branches by rebase when a base moves (`running-a-stack-of-branches`),
+  and report a stack ready only after its `stack-ready.sh` prints `READY`.
   Before you merge a worker's PR into the stack or the trunk, run a subagent with the `pr-code-review` skill on that PR, and fix or answer its findings first.
   When a pull request that is not one of your tasks merges to the base branch and the open stacks need it, touch its files, or it fixes a check that is red on them, tell the worker of each affected stack's bottom branch at once to rebase on it, and say why.
 - **Launch the next wave per task**, not per wave: as soon as a task's
   dependencies are all merged, launch it with the real handoff data.
-- **Watch, then report in tables.** Arm a watcher on running terminals and
-  re-arm it after each wake. Report status as a table with `Task`, `Model`,
+- **Watch, then report in tables.** Arm a watcher on running terminals
+  (`waiting-for-a-worker`) and re-arm it after each wake. Report status as a table with `Task`, `Model`,
   `Branch`, `State`, and one line for what the user must do (a merge, a
   permission, an approval gate). Do not narrate polling.
   When the tasks are stacked PRs, the table has one row per PR in stack order: its CI, the reviewer's verdict on the pushed head, open threads, each reviewer still requesting changes and whether their threads are resolved, the protected paths it changes (such as `infra/`), whether it still merges cleanly with the current base, what merging it changes in deployed infrastructure, and whether it is safe to merge now or what it waits on. Answer a status question with this table first, before more work, and give a PR's row unasked in the turn its fixes are pushed and its checks pass.

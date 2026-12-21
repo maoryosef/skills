@@ -44,6 +44,8 @@ Source: https://github.com/maoryosef/skills (local clone: `~/projects/skills`). 
 | pr-comments | Show open PR review comments in one table sorted by severity. |
 | review-loop | Adversarial reviewer/coder loop until every finding is fixed or escalated. |
 | split-and-dispatch | Split a plan into parallel worker tasks and drive them via superset:orchestrate. |
+| running-a-stack-of-branches | Restack by rebase, check a stack is ready, open its pull requests late, and handle a red check on one. |
+| waiting-for-a-worker | Wait until a worker's terminal is truly idle before reading its result. |
 | checking-a-claim-before-stating-it | Check a claim (fixed, blocked, missing) before telling the developer. |
 | checking-tool-claims | Cite current docs or a measurement for any claim about a tool or service. |
 | fixing-review-comments | Fix every valid review comment, or list the ones held back with the reason. |
