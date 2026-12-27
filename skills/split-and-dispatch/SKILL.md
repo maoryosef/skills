@@ -175,6 +175,8 @@ for a redispatch, and diffed when a worker misreads it.
   worktree.
 - The `SUPERSET_WORKER_DONE` and `SUPERSET_WORKER_BLOCKED` envelopes from
   the orchestrate skill, with a `checks` line that includes the test count.
+  When the worker ran a review loop, that line also gives the loop's
+  verdict and the commit that holds the code the reviewer last saw.
 - How long the envelope may be: it must fit on one screen the coordinator
   can read. Each field stays short, and longer notes (handoff items, detailed
   check output) go in a handoff file on the branch that the `handoff:` line
