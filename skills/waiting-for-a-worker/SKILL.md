@@ -23,4 +23,4 @@ After it returns, the screen's last report is a claim: read the diff and run the
 
 When a wait depends on a click only the developer can make, such as an approval, say so once and stop: a watcher for the developer's own action only repeats the same status.
 
-When a worker pushes to the PR for you, watch the PR's head and checks in their own background wait beside the wait on the worker, so a new push or an approval that waits on the user is reported when it happens.
+When a worker pushes to the PR for you, watch the PR's head and checks in their own background wait beside the wait on the worker, so a new push or an approval that waits on the user is reported when it happens; report it once, then stop.
