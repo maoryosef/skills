@@ -251,6 +251,7 @@ dependencies are already merged.
   with what you see. Only then mark the task done and update the checklist or
   progress page. Nobody else marks items done.
   Before you report any PR ready or suggest a merge order, a PR you or a worker wrote included, run the review the split named for it and say in the report which review ran and its verdict.
+- In every status of the workers' work, also before any pull request opens, say for each branch whether its review loop closed on its current head, and name each commit pushed after the loop closed that no reviewer has seen.
 - **Merge in dependency order.** Merge or approve a task only after its own
   dependencies are merged. Do the coordinator wiring at merge time. Restack
   dependent branches by rebase when a base moves (`running-a-stack-of-branches`),
